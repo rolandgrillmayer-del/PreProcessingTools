@@ -4,6 +4,7 @@ Tools for Preprocessing Land-Cover and Land-Use Datasets for Ecological Resistan
 * [GIP-Straßenaufbereitung](#street)
 * [RasterVectorObjectExtractor](#raster-vector-extractor)
 
+***
 <a id="settlement"></a>
 ### QGIS Processing Toolbox: [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py)
 
@@ -115,7 +116,7 @@ The tool is specifically engineered for nationwide large-scale datasets (hundred
 
 <a id="street"></a>
 
-
+***
 <a id="raster-vector-extractor"></a>
 ## QGIS Processing Toolbox: [RasterVectorObjectExtractor](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py)
 
