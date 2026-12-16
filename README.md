@@ -279,9 +279,7 @@ Each generated polygon feature includes the following fields in its attribute ta
 
 ---
 
-#### License
+### License
 
-This project is licensed under the [MIT License](LICENSE).
-
-
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**, matching QGIS plugin and Processing script licensing requirements. See the [`LICENSE`](LICENSE) file for full terms.
 
