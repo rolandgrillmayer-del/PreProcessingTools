@@ -7,7 +7,7 @@ A custom **QGIS Processing script** that extracts all pixels matching a specific
 
 ---
 
-### Features
+#### Features
 
 * **Value-Based Extraction:** Isolates pixels matching an exact numeric target value from a selected raster band.
 * **Contiguous Polygons:** Merges directly adjacent pixels into unified polygons (supports both 4-connected orthogonal neighbors and 8-connected diagonal neighbors).
@@ -17,13 +17,13 @@ A custom **QGIS Processing script** that extracts all pixels matching a specific
 
 ---
 
-### Requirements
+#### Requirements
 
 * **QGIS 3.x** (with the built-in **GDAL** and **Processing** plugins enabled)
 
 ---
 
-### Installation
+#### Installation
 
 1. Download the `VektorExtraktor.py` file.
 2. In QGIS, open **Processing → Toolbox**.
@@ -33,7 +33,7 @@ A custom **QGIS Processing script** that extracts all pixels matching a specific
 
 ---
 
-### Parameters
+#### Parameters
 
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
@@ -46,7 +46,7 @@ A custom **QGIS Processing script** that extracts all pixels matching a specific
 
 ---
 
-### Output Attributes
+#### Output Attributes
 
 Each generated polygon feature includes the following fields in its attribute table:
 
@@ -59,6 +59,6 @@ Each generated polygon feature includes the following fields in its attribute ta
 
 ---
 
-### License
+#### License
 
 This project is licensed under the [MIT License](LICENSE).
