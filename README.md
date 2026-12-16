@@ -12,9 +12,9 @@ Tools for Preprocessing Land-Cover and Land-Use Datasets for Ecological Resistan
 
 ***
 <a id="settlement"></a>
-### QGIS Processing Toolbox: [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py)
+### QGIS Processing Toolbox: [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/script/DeriveSettlementEnvelope_GroundMountedPV.py)
 
-A high-performance PyQGIS Processing algorithm [DeriveSettlementEnvelope_GroundMountedPV.py](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py) (`QgsProcessingAlgorithm`) for the automated derivation of contiguous **settlement envelopes** (*Siedlungsumhüllende*) and the separate extraction of **ground-mounted photovoltaic (PV) installations** (*Freiflächen-PV-Anlagen*) from high-resolution land-use and landscape fragmentation datasets (e.g., Fragmentation Index datasets).
+A high-performance PyQGIS Processing algorithm [DeriveSettlementEnvelope_GroundMountedPV.py](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/script/DeriveSettlementEnvelope_GroundMountedPV.py) (`QgsProcessingAlgorithm`) for the automated derivation of contiguous **settlement envelopes** (*Siedlungsumhüllende*) and the separate extraction of **ground-mounted photovoltaic (PV) installations** (*Freiflächen-PV-Anlagen*) from high-resolution land-use and landscape fragmentation datasets (e.g., Fragmentation Index datasets).
 
 The tool is specifically engineered for nationwide large-scale datasets (hundreds of thousands to millions of polygons) and combines **C++ GEOS Prepared Geometries**, **database-side R-Tree spatial filtering**, and **memory-efficient 100,000-feature batch partitioning**.
 
@@ -123,7 +123,7 @@ The tool is specifically engineered for nationwide large-scale datasets (hundred
 
 ***
 <a id="street"></a>
-## QGIS Processing Toolbox: [GIP Road Extraction & Buffering (QGIS Processing Toolbox)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/GIP-Extractor.py)
+## QGIS Processing Toolbox: [GIP Road Extraction & Buffering (QGIS Processing Toolbox)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/script/GIP-Extractor.py)
 [Back to overview](#listing)
 
 A Python processing script for the **QGIS Processing Toolbox** that extracts road centerlines from the Austrian **Graph Integration Platform (GIP)** for a defined study area (federal state or municipality), reprojects the geometries, applies category-specific buffers, dissolves polygons by road category (`EDGECAT`), punches out bridge/tunnel sections (`Brunnel`) as holes, and exports the result as a pure `SinglePolygon` layer in a **GeoPackage** alongside a **parameter documentation file (`.txt`)**.
@@ -220,10 +220,10 @@ The generated text report is organized into four sections:
 ***
 <a id="raster-vector-extractor"></a>
 
-## QGIS Processing Toolbox: [RasterVectorObjectExtractor](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py)
+## QGIS Processing Toolbox: [RasterVectorObjectExtractor](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/script/RasterVectorObjectExtractor.py)
 [Back to overview](#listing)
 
-The [RasterVectorObjectExtractor.py](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py) script that extracts all pixels matching a specific target value from a raster dataset, merges directly adjacent pixels into contiguous vector polygons, and filters out small sliver polygons using a minimum pixel count threshold.
+The [RasterVectorObjectExtractor.py](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/script/RasterVectorObjectExtractor.py) script that extracts all pixels matching a specific target value from a raster dataset, merges directly adjacent pixels into contiguous vector polygons, and filters out small sliver polygons using a minimum pixel count threshold.
 
 ---
 
