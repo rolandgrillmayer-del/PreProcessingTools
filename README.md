@@ -117,7 +117,99 @@ The tool is specifically engineered for nationwide large-scale datasets (hundred
 
 ***
 <a id="street"></a>
+## QGIS Processing Toolbox: GIP Road Extraction & Buffering (QGIS Processing Toolbox) 
 
+A Python processing script for the **QGIS Processing Toolbox** that extracts road centerlines from the Austrian **Graph Integration Platform (GIP)** for a defined study area (federal state or municipality), reprojects the geometries, applies category-specific buffers, dissolves polygons by road category (`EDGECAT`), punches out bridge/tunnel sections (`Brunnel`) as holes, and exports the result as a pure `SinglePolygon` layer in a **GeoPackage** alongside a **parameter documentation file (`.txt`)**.
+
+---
+
+#### Features
+
+* **Spatial Pre-Selection (Study Area Filter):** Filters all GIP road segments and occurring `EDGECAT` categories to the selected polygon area (federal state/municipality) in the first step. Supports the QGIS *"Selected features only"* option.
+* **Automatic Reprojection:** Transforms both the GIP road graph and the GIP Brunnel dataset from **WGS84 (`EPSG:4326`)** into a selectable metric target CRS (default: **`EPSG:31287` – MGI / Austria Lambert**) prior to buffering.
+* **Dynamic `EDGECAT` Selection List:** Automatically populates a dropdown menu with all unique `EDGECAT` values from the input layer. Custom buffer widths can be assigned to any number of categories, while all remaining categories receive a uniform default buffer width.
+* **Dissolve & `SinglePolygon` Output:** Merges all buffer polygons sharing the same `EDGECAT` and explodes the result into individual `Polygon` geometries (`WkbType.Polygon`).
+* **Brunnel Cutouts (+5 m Margin):** Determines the buffer width of the underlying road category for each Brunnel linestring via spatial intersection, adds a **5.0 m safety margin**, and cuts these areas out as holes from the road polygons.
+* **Attribute Reduction:** Retains only `MAINNAMETEXT`, `REGCODE`, and `EDGECAT` in the output GeoPackage.
+* **Reproducible Documentation:** Automatically generates a `.txt` log file containing all input sources, CRS settings, `EDGECAT` buffer rules, and processing statistics.
+
+---
+
+#### Processing Workflow
+
+1. **Step 1/4 – Area Selection:** Transforms the study area polygon into the source CRS of the GIP layer and pre-selects all intersecting road segments and their `EDGECAT` values.
+2. **Step 2/4 – Reprojection & Buffering:** Projects the selected road centerlines into the target CRS (default `EPSG:31287`), builds a spatial index, and buffers them according to custom `EDGECAT` selections or the default buffer width.
+3. **Step 3/4 – Dissolve by `EDGECAT`:** Merges all buffer polygons with identical `EDGECAT` values into unified geometries using `unaryUnion`.
+4. **Step 4/4 – Brunnel Cutouts & Export:** Reprojects the Brunnel layer into the same target CRS, buffers each linestring by `(road buffer width + 5.0 m)`, and subtracts these areas from the road polygons using `difference`. Finally, all resulting parts are written as `SinglePolygon` features to the GeoPackage and the parameter documentation file is generated.
+
+---
+
+#### Installation in QGIS
+
+##### Option A: Via the Processing Toolbox (Recommended)
+1. Open QGIS and show the **Processing Toolbox** (`Ctrl + Alt + T`).
+2. Click the Python icon at the top of the toolbox and select **"Add Script to Toolbox…"** (or **"Create New Script…"**).
+3. Select the `GIP-Extractor.py` file (or paste the script code and save it).
+4. The tool will appear under **GIP Werkzeuge → GIP Straßen nach EDGECAT puffern (GeoPackage)**.
+
+##### Option B: Manual Placement in the QGIS Profile Folder
+Copy the script file directly into the processing scripts directory of your active QGIS user profile:
+
+* **Windows:** `%APPDATA%\QGIS\QGIS3\profiles\default\processing\scripts\`
+* **Linux:** `~/.local/share/QGIS/QGIS3/profiles/default/processing/scripts/`
+* **macOS:** `~/Library/Application Support/QGIS/QGIS3/profiles/default/processing/scripts/`
+
+---
+
+#### Parameter Overview
+
+##### Input Parameters
+
+| Parameter | Identifier | Type | Description | Default |
+| :--- | :--- | :--- | :--- | :--- |
+| **GIP Road Layer (Lines)** | `INPUT` | Vector (Line) | GIP road graph (e.g., in `EPSG:4326`) | *Required* |
+| **GIP Brunnel Layer (Lines)** | `BRUNNEL_INPUT` | Vector (Line) | Bridge/tunnel linestrings used to punch holes | *Optional* |
+| **Study Area** | `AREA` | Vector (Polygon) | Federal state or municipality polygon(s) | *Required* |
+| **EDGECAT Attribute Field** | `EDGECAT_FIELD` | Field | Attribute column containing the road category | `EDGECAT` |
+| **Target CRS** | `TARGET_CRS` | CRS | Target coordinate reference system for projection & buffering | `EPSG:31287` |
+| **Custom Buffer Widths** | `CATEGORY_BUFFERS` | Matrix Widget | Dynamic table (`EDGECAT` + buffer width in m) | *Empty* |
+| **Default Buffer Width** | `DEFAULT_BUFFER` | Distance (m) | Uniform buffer applied to all unselected `EDGECAT` categories | `3.0 m` |
+| **End Cap Style** | `END_CAP_STYLE` | Enum | `Round`, `Flat`, or `Square` | `Round` |
+| **Segments for Curves** | `SEGMENTS` | Integer | Number of segments per quarter-circle (`1–64`) | `8` |
+
+##### Output Parameters
+
+| Parameter | Identifier | Format | Contents |
+| :--- | :--- | :--- | :--- |
+| **Buffered GIP Roads SinglePolygon** | `OUTPUT` | GeoPackage (`.gpkg`) | Dissolved road polygons (`SinglePolygon`) with Brunnel holes punched out |
+| **Parameter Documentation** | `PARAM_LOG` | Text File (`.txt`) | Full log of all used parameters, data sources, and processing statistics |
+
+---
+
+#### Output Structure
+
+##### GeoPackage Attribute Table
+All unnecessary GIP fields are stripped. Only the following attributes are saved in the resulting layer:
+
+| Field Name | Description |
+| :--- | :--- |
+| `MAINNAMETEXT` | Primary street name from the GIP dataset |
+| `REGCODE` | Regional / municipality code |
+| `EDGECAT` | Road category (dissolve grouping attribute) |
+
+##### Parameter Documentation (`.txt`)
+The generated text report is organized into four sections:
+1. **Input Data:** Layer names, file paths/URIs, source CRS, total feature counts, and *"Selected features only"* status.
+2. **CRS & Buffer Settings:** Target CRS, end cap style, segments, default buffer width, and Brunnel safety margin (`+5.00 m`).
+3. **Custom `EDGECAT` Table:** Side-by-side listing of road buffer widths and resulting Brunnel cutout widths for each selected category.
+4. **Output Data & Statistics:** Output paths, `EDGECAT` values found in the study area, count of buffered road segments (custom vs. default), processed Brunnel lines, and generated `SinglePolygon` features.
+
+---
+
+#### System Requirements
+
+* **QGIS:** Version 3.28 or newer (tested on **QGIS 3.44 LTR** with Python 3.12)
+* **Dependencies:** Built-in QGIS libraries only (`qgis.core`, `qgis.PyQt`, `processing`) — no external Python packages required.
 ***
 <a id="raster-vector-extractor"></a>
 
