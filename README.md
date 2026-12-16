@@ -1,7 +1,7 @@
 # PreProcessingTools
 Tools for Preprocessing Land-Cover and Land-Use Datasets for Ecological Resistance Modeling
 
-# VektorExtraktor
+## VektorExtraktor
 
 A custom **QGIS Processing script** that extracts all pixels matching a specific target value from a raster dataset, merges directly adjacent pixels into contiguous vector polygons, and filters out small sliver polygons using a minimum pixel count threshold.
 
