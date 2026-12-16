@@ -1,7 +1,7 @@
 # PreProcessingTools
 Tools for Preprocessing Land-Cover and Land-Use Datasets for Ecological Resistance Modeling
 * [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](#settlement)
-* [GIP-Straßenaufbereitung](#street)
+* [GIP Road Extraction & Buffering](#street)
 * [RasterVectorObjectExtractor](#raster-vector-extractor)
 
 ***
@@ -117,7 +117,7 @@ The tool is specifically engineered for nationwide large-scale datasets (hundred
 
 ***
 <a id="street"></a>
-## QGIS Processing Toolbox: [GIP Road Extraction & Buffering (QGIS Processing Toolbox)] (https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/GIP-Extractor.py)
+## QGIS Processing Toolbox: [GIP Road Extraction & Buffering (QGIS Processing Toolbox)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/GIP-Extractor.py)
 A Python processing script for the **QGIS Processing Toolbox** that extracts road centerlines from the Austrian **Graph Integration Platform (GIP)** for a defined study area (federal state or municipality), reprojects the geometries, applies category-specific buffers, dissolves polygons by road category (`EDGECAT`), punches out bridge/tunnel sections (`Brunnel`) as holes, and exports the result as a pure `SinglePolygon` layer in a **GeoPackage** alongside a **parameter documentation file (`.txt`)**.
 
 ---
