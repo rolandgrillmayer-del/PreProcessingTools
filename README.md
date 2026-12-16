@@ -7,7 +7,7 @@ Tools for Preprocessing Land-Cover and Land-Use Datasets for Ecological Resistan
 <a id="settlement"></a>
 ### QGIS Processing Toolbox: [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py)
 
-A high-performance PyQGIS Processing algorithm [DeriveSettlementEnvelope_GroundMountedPV.py)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py) (`QgsProcessingAlgorithm`) for the automated derivation of contiguous **settlement envelopes** (*Siedlungsumhüllende*) and the separate extraction of **ground-mounted photovoltaic (PV) installations** (*Freiflächen-PV-Anlagen*) from high-resolution land-use and landscape fragmentation datasets (e.g., Fragmentation Index datasets).
+A high-performance PyQGIS Processing algorithm [DeriveSettlementEnvelope_GroundMountedPV.py](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py) (`QgsProcessingAlgorithm`) for the automated derivation of contiguous **settlement envelopes** (*Siedlungsumhüllende*) and the separate extraction of **ground-mounted photovoltaic (PV) installations** (*Freiflächen-PV-Anlagen*) from high-resolution land-use and landscape fragmentation datasets (e.g., Fragmentation Index datasets).
 
 The tool is specifically engineered for nationwide large-scale datasets (hundreds of thousands to millions of polygons) and combines **C++ GEOS Prepared Geometries**, **database-side R-Tree spatial filtering**, and **memory-efficient 100,000-feature batch partitioning**.
 
