@@ -5,7 +5,7 @@ Tools for Preprocessing Land-Cover and Land-Use Datasets for Ecological Resistan
 * [RasterVectorObjectExtractor](#raster-vector-extractor)
 
 ***
-<hr style="border: none; height: 4px; background-color: #333333;">
+---
 <a id="settlement"></a>
 ### QGIS Processing Toolbox: [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py)
 
