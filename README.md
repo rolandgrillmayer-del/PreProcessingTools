@@ -1,9 +1,10 @@
 # PreProcessingTools
 Tools for Preprocessing Land-Cover and Land-Use Datasets for Ecological Resistance Modeling
-* [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py)
-* [GIP-Straßenaufbereitung]()
-* [RasterVectorObjectExtractor](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py)
+* [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py)(#settlement)
+* [GIP-Straßenaufbereitung](#street)
+* [RasterVectorObjectExtractor](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py)(#raster-vector-extractor)
 
+<a id="settlement"></a>
 ### QGIS Processing Toolbox: [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py)
 
 A high-performance PyQGIS Processing algorithm (`QgsProcessingAlgorithm`) for the automated derivation of contiguous **settlement envelopes** (*Siedlungsumhüllende*) and the separate extraction of **ground-mounted photovoltaic (PV) installations** (*Freiflächen-PV-Anlagen*) from high-resolution land-use and landscape fragmentation datasets (e.g., Fragmentation Index datasets).
@@ -111,7 +112,12 @@ The tool is specifically engineered for nationwide large-scale datasets (hundred
 - **Bypassing `native:extractbylocation`:** Standard "Extract by Location" duplicates all attributes and geometries in memory, causing severe bottlenecks on large datasets. Instead, this script uses `QgsFeatureRequest.setFilterRect()` (directly leveraging the GeoPackage SQLite R-Tree index), `setNoAttributes()` (minimizing I/O overhead), and `QgsGeometry.createGeometryEngine().prepareGeometry()` for C++-accelerated `intersects()` checks.
 - **Preventing `fid` Conflicts:** Stripping inherited primary keys before `Multipart to Singleparts` reliably eliminates the SQLite `UNIQUE constraint failed: fid` error when writing to GeoPackages.
 
-##  [RasterVectorObjectExtractor](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py)
+
+<a id="street"></a>
+
+
+<a id="raster-vector-extractor"></a>
+## QGIS Processing Toolbox:[RasterVectorObjectExtractor](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py)
 
 A custom **QGIS Processing script** that extracts all pixels matching a specific target value from a raster dataset, merges directly adjacent pixels into contiguous vector polygons, and filters out small sliver polygons using a minimum pixel count threshold.
 
@@ -172,3 +178,6 @@ Each generated polygon feature includes the following fields in its attribute ta
 #### License
 
 This project is licensed under the [MIT License](LICENSE).
+
+
+
