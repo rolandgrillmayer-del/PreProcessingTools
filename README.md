@@ -4,7 +4,7 @@ Tools for Preprocessing Land-Cover and Land-Use Datasets for Ecological Resistan
 * [GIP-Straßenaufbereitung]()
 * [RasterVectorObjectExtractor](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py)
 
-### QGIS Processing Toolbox: Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)
+### QGIS Processing Toolbox: [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py)
 
 A high-performance PyQGIS Processing algorithm (`QgsProcessingAlgorithm`) for the automated derivation of contiguous **settlement envelopes** (*Siedlungsumhüllende*) and the separate extraction of **ground-mounted photovoltaic (PV) installations** (*Freiflächen-PV-Anlagen*) from high-resolution land-use and landscape fragmentation datasets (e.g., Fragmentation Index datasets).
 
