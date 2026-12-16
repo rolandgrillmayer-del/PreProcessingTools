@@ -113,13 +113,14 @@ The tool is specifically engineered for nationwide large-scale datasets (hundred
 - **Bypassing `native:extractbylocation`:** Standard "Extract by Location" duplicates all attributes and geometries in memory, causing severe bottlenecks on large datasets. Instead, this script uses `QgsFeatureRequest.setFilterRect()` (directly leveraging the GeoPackage SQLite R-Tree index), `setNoAttributes()` (minimizing I/O overhead), and `QgsGeometry.createGeometryEngine().prepareGeometry()` for C++-accelerated `intersects()` checks.
 - **Preventing `fid` Conflicts:** Stripping inherited primary keys before `Multipart to Singleparts` reliably eliminates the SQLite `UNIQUE constraint failed: fid` error when writing to GeoPackages.
 
-***
+
+
 ***
 <a id="street"></a>
 
 ***
-***
 <a id="raster-vector-extractor"></a>
+
 ## QGIS Processing Toolbox: [RasterVectorObjectExtractor](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py)
 
 The [RasterVectorObjectExtractor.py](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py) script that extracts all pixels matching a specific target value from a raster dataset, merges directly adjacent pixels into contiguous vector polygons, and filters out small sliver polygons using a minimum pixel count threshold.
