@@ -1,13 +1,13 @@
 # PreProcessingTools
 Tools for Preprocessing Land-Cover and Land-Use Datasets for Ecological Resistance Modeling
-* [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py)(#settlement)
+* [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](#settlement)
 * [GIP-Straßenaufbereitung](#street)
-* [RasterVectorObjectExtractor](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py)(#raster-vector-extractor)
+* [RasterVectorObjectExtractor](#raster-vector-extractor)
 
 <a id="settlement"></a>
 ### QGIS Processing Toolbox: [Derive Settlement Envelope & Ground-Mounted PV (Batch 100k + Regions)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py)
 
-A high-performance PyQGIS Processing algorithm (`QgsProcessingAlgorithm`) for the automated derivation of contiguous **settlement envelopes** (*Siedlungsumhüllende*) and the separate extraction of **ground-mounted photovoltaic (PV) installations** (*Freiflächen-PV-Anlagen*) from high-resolution land-use and landscape fragmentation datasets (e.g., Fragmentation Index datasets).
+A high-performance PyQGIS Processing algorithm [DeriveSettlementEnvelope_GroundMountedPV.py)](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/DeriveSettlementEnvelope_GroundMountedPV.py) (`QgsProcessingAlgorithm`) for the automated derivation of contiguous **settlement envelopes** (*Siedlungsumhüllende*) and the separate extraction of **ground-mounted photovoltaic (PV) installations** (*Freiflächen-PV-Anlagen*) from high-resolution land-use and landscape fragmentation datasets (e.g., Fragmentation Index datasets).
 
 The tool is specifically engineered for nationwide large-scale datasets (hundreds of thousands to millions of polygons) and combines **C++ GEOS Prepared Geometries**, **database-side R-Tree spatial filtering**, and **memory-efficient 100,000-feature batch partitioning**.
 
@@ -119,7 +119,7 @@ The tool is specifically engineered for nationwide large-scale datasets (hundred
 <a id="raster-vector-extractor"></a>
 ## QGIS Processing Toolbox:[RasterVectorObjectExtractor](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py)
 
-A custom **QGIS Processing script** that extracts all pixels matching a specific target value from a raster dataset, merges directly adjacent pixels into contiguous vector polygons, and filters out small sliver polygons using a minimum pixel count threshold.
+The [RasterVectorObjectExtractor.py](https://github.com/rolandgrillmayer-del/PreProcessingTools/blob/main/RasterVectorObjectExtractor.py) script that extracts all pixels matching a specific target value from a raster dataset, merges directly adjacent pixels into contiguous vector polygons, and filters out small sliver polygons using a minimum pixel count threshold.
 
 ---
 
